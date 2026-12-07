@@ -103,7 +103,7 @@
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
     "motion": "^14.14.0",
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.3",
     "publint": "^0.3.25",
     "tsup": "^9.0.0",
