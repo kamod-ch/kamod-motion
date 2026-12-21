@@ -29,11 +29,11 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@kamod-ch/preactpress": "^3.3.2",
-    "@playwright/test": "^1.66.0",
+    "@kamod-ch/preactpress": "^3.3.3",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }
