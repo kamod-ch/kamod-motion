@@ -13,6 +13,22 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
+ * Effective policy for client effects. Safe to call when starting motion;
+ * do not use during SSR or the first client render for the `"user"` policy.
+ */
+export function resolveReducedMotion(policy: ReducedMotionPolicy | undefined = "user"): boolean {
+  if (policy === "always") {
+    return true;
+  }
+
+  if (policy === "never") {
+    return false;
+  }
+
+  return readReducedMotionPreference();
+}
+
+/**
  * Returns whether animations should be suppressed for the active policy.
  * SSR and pre-hydration render always start with `false` for the `"user"` policy.
  */

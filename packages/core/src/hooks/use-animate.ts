@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from "preact/hooks";
-import { useReducedMotion } from "./use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "./use-reduced-motion.js";
 import { runMiniAnimation } from "../mini/animate-element.js";
 import { createNoopControls } from "../mini/noop-controls.js";
 import type {
@@ -46,7 +46,7 @@ export function useAnimate<T extends HTMLElement | SVGElement = HTMLElement>(
       }
 
       const controls = runMiniAnimation(element, keyframes, transition, {
-        reducedMotion: prefersReduced,
+        reducedMotion: resolveReducedMotion(options?.reducedMotion),
       });
       activeControls.current = controls;
 
@@ -58,8 +58,14 @@ export function useAnimate<T extends HTMLElement | SVGElement = HTMLElement>(
 
       return controls;
     },
-    [onConflict, prefersReduced],
+    [onConflict, options?.reducedMotion, prefersReduced],
   );
+
+  useLayoutEffect(() => {
+    if (resolveReducedMotion(options?.reducedMotion) && activeControls.current) {
+      activeControls.current.complete();
+    }
+  }, [options?.reducedMotion, prefersReduced]);
 
   useLayoutEffect(() => {
     return () => {

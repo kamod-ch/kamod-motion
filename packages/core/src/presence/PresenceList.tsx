@@ -1,7 +1,7 @@
 import { Fragment, createElement, toChildArray } from "preact";
 import type { ComponentChildren, VNode } from "preact";
 import { useCallback, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "../hooks/use-reduced-motion.js";
 import type { ReducedMotionPolicy } from "../types.js";
 import { isDevRuntime } from "../utils/env.js";
 import { Presence } from "./Presence.js";
@@ -196,10 +196,10 @@ export function PresenceList({
 
   useLayoutEffect(() => {
     setModel((current) => {
-      const next = reconcile(current, keysRef.current, mode, prefersReduced);
+      const next = reconcile(current, keysRef.current, mode, resolveReducedMotion(reducedMotion));
       return sameModel(current, next) ? current : next;
     });
-  }, [signature, mode, prefersReduced]);
+  }, [signature, mode, prefersReduced, reducedMotion]);
 
   const finishExit = useCallback((key: string) => {
     let removed = false;

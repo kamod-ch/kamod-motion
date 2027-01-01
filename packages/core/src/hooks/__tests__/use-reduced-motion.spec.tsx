@@ -2,7 +2,11 @@ import { waitFor } from "@testing-library/dom";
 import { render } from "@testing-library/preact";
 import { useEffect } from "preact/hooks";
 import { describe, expect, it } from "vitest";
-import { prefersReducedMotion, useReducedMotion } from "../use-reduced-motion.js";
+import {
+  prefersReducedMotion,
+  resolveReducedMotion,
+  useReducedMotion,
+} from "../use-reduced-motion.js";
 import { withMatchMediaMock } from "../../test/match-media-mock.js";
 
 function ReducedMotionProbe({
@@ -141,6 +145,14 @@ describe("useReducedMotion", () => {
     } finally {
       globalThis.matchMedia = previous;
     }
+  });
+
+  it("resolves the effective policy without changing the first user-policy render", () => {
+    withMatchMediaMock(true, () => {
+      expect(resolveReducedMotion("user")).toBe(true);
+      expect(resolveReducedMotion("always")).toBe(true);
+      expect(resolveReducedMotion("never")).toBe(false);
+    });
   });
 
   it("honours always and never policies", () => {

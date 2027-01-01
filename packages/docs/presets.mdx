@@ -31,4 +31,24 @@ import { slideUp } from "@kamod-ch/motion/presets";
 
 `Motion` reads `preset.reduced` when reduced motion is active. `resolvePreset` remains for code that drives `animate()` directly.
 
-Import `@kamod-ch/motion/presets/tokens.css` when your own CSS should share these durations and easings. Preset objects do not read the variables at runtime; they carry the same 250ms standard ease in JavaScript. The `prefers-reduced-motion` block in the stylesheet only shortens those CSS variables.
+## Shared timing source
+
+`packages/core/src/presets/tokens.source.json` is the versioned source for shared durations and curves. The build generates `tokens.css` and typed constants from that file. Presets use seconds; CSS uses milliseconds. The only conversion is `msToSeconds(durationMs) = durationMs / 1000`.
+
+| Token      | CSS   | Presets |
+| ---------- | ----- | ------- |
+| instant    | 0ms   | 0s      |
+| fast       | 150ms | 0.15s   |
+| default    | 250ms | 0.25s   |
+| slow       | 400ms | 0.4s    |
+| deliberate | 600ms | 0.6s    |
+
+Number animation keeps its own 300ms default. Chart animation keeps its own 350ms default. Those values are exported as `motionRoleDurationMs.number` and `motionRoleDurationMs.data` so a consumer can opt into them without changing the shared scale.
+
+Import `@kamod-ch/motion/presets/tokens.css` when your own CSS should share these durations and easings. Preset objects do not read the variables at runtime and never call `getComputedStyle`. They carry the generated 0.25s standard ease in JavaScript.
+
+## Runtime and build
+
+- **Build:** durations, curves, CSS files, and typed constants are generated from `tokens.source.json`.
+- **Runtime CSS:** a theme or host stylesheet may override `--kamod-motion-*`. The `prefers-reduced-motion: reduce` block remaps fast/default/slow/deliberate to instant.
+- **Runtime JS:** `Motion`, `Presence`, and number animation follow `reducedMotion` / `prefers-reduced-motion` through `matchMedia`. They do not pick up CSS variable overrides. SSR keeps the generated preset values and does not inspect computed styles.

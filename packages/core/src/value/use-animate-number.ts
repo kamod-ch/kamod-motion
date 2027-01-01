@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "../hooks/use-reduced-motion.js";
 import type { ReducedMotionPolicy } from "../types.js";
 import { animateNumber } from "./animate-number.js";
 import type { AnimateNumberOptions, SpringConfig } from "./types.js";
@@ -39,7 +39,7 @@ export function useAnimateNumber(target: number, options?: UseAnimateNumberOptio
       spring,
       velocity: velocityRef.current,
       delay: options?.delay,
-      reducedMotion: prefersReduced,
+      reducedMotion: resolveReducedMotion(options?.reducedMotion),
       onUpdate: (value, velocity = 0) => {
         currentRef.current = value;
         velocityRef.current = velocity;
@@ -64,6 +64,7 @@ export function useAnimateNumber(target: number, options?: UseAnimateNumberOptio
     options?.type,
     options?.delay,
     options?.from,
+    options?.reducedMotion,
     ease,
     spring?.stiffness,
     spring?.damping,

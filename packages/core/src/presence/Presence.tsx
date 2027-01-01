@@ -1,7 +1,7 @@
 import { createElement } from "preact";
 import type { ComponentChildren } from "preact";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "../hooks/use-reduced-motion.js";
 import type { ReducedMotionPolicy } from "../types.js";
 import { PresenceContext, type PresenceContextValue, type PresencePhase } from "./context.js";
 
@@ -77,7 +77,7 @@ export function Presence({
   }, [show, phase, initial, resetEnterTracking, resetExitTracking]);
 
   useLayoutEffect(() => {
-    if (!prefersReduced) {
+    if (!resolveReducedMotion(reducedMotion)) {
       return;
     }
 
@@ -94,7 +94,7 @@ export function Presence({
         onExitCompleteRef.current?.();
       }
     }
-  }, [phase, prefersReduced]);
+  }, [phase, prefersReduced, reducedMotion]);
 
   const register = useCallback(() => {
     registeredNodes.current += 1;
@@ -131,7 +131,7 @@ export function Presence({
   }, []);
 
   useLayoutEffect(() => {
-    if (phase !== "entering" || prefersReduced) {
+    if (phase !== "entering" || resolveReducedMotion(reducedMotion)) {
       return;
     }
 
@@ -142,10 +142,10 @@ export function Presence({
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [phase, prefersReduced]);
+  }, [phase, prefersReduced, reducedMotion]);
 
   useLayoutEffect(() => {
-    if (phase !== "exiting" || prefersReduced) {
+    if (phase !== "exiting" || resolveReducedMotion(reducedMotion)) {
       return;
     }
 
@@ -156,7 +156,7 @@ export function Presence({
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [phase, prefersReduced, safeToRemove]);
+  }, [phase, prefersReduced, reducedMotion, safeToRemove]);
 
   const contextValue = useMemo<PresenceContextValue>(
     () => ({

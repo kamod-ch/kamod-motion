@@ -8,6 +8,7 @@ description: Server rendering and hydration safety for @kamod-ch/motion.
 1. **Never call `animate` during SSR** — hooks and components guard with environment checks and return noop controls server-side.
 2. **Render stable markup** — `Motion` renders children immediately; animation runs in `useLayoutEffect` after hydration.
 3. **Reduced motion defaults to false** when `matchMedia` is unavailable (Node, SSR).
+4. **Preset timing is a build-time constant.** Do not call `getComputedStyle` during SSR to resolve durations or easings.
 
 ## Safe patterns
 

@@ -38,6 +38,7 @@
     "qa:size": "pnpm --filter @kamod-ch/motion size",
     "qa:import-graph": "pnpm --filter @kamod-ch/motion qa:import-graph",
     "qa:tarball": "pnpm --filter @kamod-ch/motion qa:tarball",
+    "qa:packed-compat": "pnpm --filter @kamod-ch/motion qa:packed-compat",
     "qa:release": "pnpm qa:package && pnpm qa:size && pnpm qa:import-graph && pnpm qa:tarball",
     "pack:core": "pnpm --filter @kamod-ch/motion exec npm pack --dry-run",
     "publish:core": "pnpm --filter @kamod-ch/motion publish --access public",

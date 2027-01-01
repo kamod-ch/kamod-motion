@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "durationsMs": {
+    "instant": 0,
+    "fast": 150,
+    "default": 250,
+    "slow": 400,
+    "deliberate": 600
+  },
+  "rolesMs": {
+    "number": 300,
+    "data": 350
+  },
+  "easings": {
+    "standard": [0.4, 0, 0.2, 1],
+    "enter": [0, 0, 0.2, 1],
+    "exit": [0.4, 0, 1, 1],
+    "emphasized": [0.2, 0, 0, 1]
+  }
+}

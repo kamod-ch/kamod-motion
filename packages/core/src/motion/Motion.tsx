@@ -1,7 +1,7 @@
 import { createElement } from "preact";
 import type { ComponentChildren, CSSProperties, JSX, Ref } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "../hooks/use-reduced-motion.js";
 import { finishAnimation, runMiniAnimation } from "../mini/animate-element.js";
 import { usePresence } from "../presence/context.js";
 import type { Preset } from "../presets/index.js";
@@ -135,10 +135,24 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
   const phaseRef = useRef(phase);
   const motionRef = useRef(motion);
   const prefersReducedRef = useRef(prefersReduced);
+  const policyRef = useRef(reducedMotion);
+  const presetRef = useRef(preset);
+  const reducedPresetRef = useRef(reduced);
+  const initialRef = useRef(initialProp);
+  const animateRef = useRef(animateProp);
+  const exitRef = useRef(exitProp);
+  const transitionRef = useRef(transitionProp);
   presenceRef.current = presence;
   phaseRef.current = phase;
   motionRef.current = motion;
   prefersReducedRef.current = prefersReduced;
+  policyRef.current = reducedMotion;
+  presetRef.current = preset;
+  reducedPresetRef.current = reduced;
+  initialRef.current = initialProp;
+  animateRef.current = animateProp;
+  exitRef.current = exitProp;
+  transitionRef.current = transitionProp;
 
   const playbackKey = playbackKeyFor({
     tag: hostTag,
@@ -182,7 +196,7 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
         return;
       }
 
-      const controls = runMiniAnimation(element, keyframes, motionRef.current.transition, {
+      const controls = runMiniAnimation(element, keyframes, currentMotion.transition, {
         reducedMotion: prefersReducedRef.current,
       });
       controlsRef.current = controls;
@@ -195,7 +209,18 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
     };
 
     const currentPhase = phaseRef.current;
-    const currentMotion = motionRef.current;
+    const reducedNow = resolveReducedMotion(policyRef.current);
+    prefersReducedRef.current = reducedNow;
+    const currentMotion = resolveMotionTarget(
+      reducedNow,
+      presetRef.current,
+      reducedPresetRef.current,
+      initialRef.current,
+      animateRef.current,
+      exitRef.current,
+      transitionRef.current,
+    );
+    motionRef.current = currentMotion;
 
     if (currentPhase === "exiting") {
       run(currentMotion.exit, () => {

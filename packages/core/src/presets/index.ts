@@ -1,4 +1,15 @@
 import type { KamodKeyframes, KamodTransition } from "../types.js";
+import { motionDurationSeconds, motionEase } from "./tokens.js";
+
+export {
+  MOTION_TOKEN_VERSION,
+  motionDurationMs,
+  motionDurationSeconds,
+  motionEase,
+  motionRoleDurationMs,
+  motionRoleDurationSeconds,
+  msToSeconds,
+} from "./tokens.js";
 
 export interface Preset {
   readonly initial?: KamodKeyframes;
@@ -10,8 +21,8 @@ export interface Preset {
 }
 
 const defaultTransition: KamodTransition = {
-  duration: 0.25,
-  ease: [0.4, 0, 0.2, 1],
+  duration: motionDurationSeconds.default,
+  ease: motionEase.standard,
 };
 
 const fadeOnly: Preset = {

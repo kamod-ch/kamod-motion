@@ -84,15 +84,18 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup && tsc -p tsconfig.build.json && cp src/presets/tokens.css src/presets/tokens.css.d.ts dist/presets/",
+    "generate:tokens": "node scripts/generate-motion-tokens.mjs",
+    "check:tokens": "node scripts/generate-motion-tokens.mjs --check",
+    "build": "pnpm generate:tokens && tsup && tsc -p tsconfig.build.json && cp src/presets/tokens.css src/presets/tokens.css.d.ts dist/presets/",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "pnpm check:tokens && vitest run",
     "test:watch": "vitest",
     "publint": "publint",
     "attw": "attw --pack .",
     "size": "node scripts/measure-sizes.mjs",
     "qa:import-graph": "node scripts/qa-import-graph.mjs",
     "qa:tarball": "node scripts/qa-tarball-consumer.mjs",
+    "qa:packed-compat": "node scripts/qa-packed-compat.mjs",
     "clean": "rm -rf dist"
   },
   "devDependencies": {

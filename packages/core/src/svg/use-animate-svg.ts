@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from "preact/hooks";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
+import { resolveReducedMotion, useReducedMotion } from "../hooks/use-reduced-motion.js";
 import { finishAnimation, runMiniAnimation } from "../mini/animate-element.js";
 import { createNoopControls } from "../mini/noop-controls.js";
 import type { KamodAnimationControls, KamodTransition, ReducedMotionPolicy } from "../types.js";
@@ -42,7 +42,7 @@ export function useAnimateSvg<T extends SVGElement = SVGElement>(
       }
 
       const controls = runMiniAnimation(element, keyframes, transition, {
-        reducedMotion: prefersReduced,
+        reducedMotion: resolveReducedMotion(options?.reducedMotion),
       });
       activeControls.current = controls;
 
@@ -54,8 +54,14 @@ export function useAnimateSvg<T extends SVGElement = SVGElement>(
 
       return controls;
     },
-    [onConflict, prefersReduced],
+    [onConflict, options?.reducedMotion, prefersReduced],
   );
+
+  useLayoutEffect(() => {
+    if (resolveReducedMotion(options?.reducedMotion) && activeControls.current) {
+      activeControls.current.complete();
+    }
+  }, [options?.reducedMotion, prefersReduced]);
 
   useLayoutEffect(() => {
     return () => {

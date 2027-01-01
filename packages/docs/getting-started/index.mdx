@@ -17,7 +17,7 @@ Install the package and peer dependencies:
   <CopyButton value="pnpm add @kamod-ch/motion preact motion" />
 </div>
 
-Import motion duration tokens once in your app entry when your own CSS should share them. `Motion` presets do not read these variables; they carry the same timing in JavaScript.
+Import motion duration tokens once in your app entry when your own CSS should share them. The stylesheet and the JavaScript presets are generated from the same versioned source. Presets do not read the CSS variables at runtime; they carry the same timing in seconds.
 
 ```ts
 import "@kamod-ch/motion/presets/tokens.css";
