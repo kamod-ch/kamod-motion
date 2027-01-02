@@ -17,12 +17,7 @@ export function AnimatedNumberDemo(): JSX.Element {
       </p>
       <div class="flex flex-wrap justify-center gap-2">
         {[420, 1280, 8640].map((amount) => (
-          <button
-            key={amount}
-            type="button"
-            class="rounded-md border border-border bg-background px-3 py-1.5 text-sm hover:bg-muted"
-            onClick={() => setTarget(amount)}
-          >
+          <button key={amount} type="button" class="docs-btn" onClick={() => setTarget(amount)}>
             {amount.toLocaleString()}
           </button>
         ))}

@@ -15,16 +15,12 @@ export function PresenceDemo(): JSX.Element {
   return (
     <div class="flex flex-col items-center gap-4">
       <div class="flex flex-wrap justify-center gap-2">
-        <button
-          type="button"
-          class="rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted"
-          onClick={() => setOpen((value) => !value)}
-        >
+        <button type="button" class="docs-btn" onClick={() => setOpen((value) => !value)}>
           {open ? "Dismiss" : "Show"} toast
         </button>
         <button
           type="button"
-          class="rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted"
+          class="docs-btn"
           onClick={quickReopen}
           data-testid="presence-quick-reopen"
         >

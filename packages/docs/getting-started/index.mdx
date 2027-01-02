@@ -5,6 +5,7 @@ description: Install @kamod-ch/motion and animate your first Preact component.
 
 import { CodePreview } from "../components/shared/CodePreview";
 import { CopyButton } from "../components/shared/CopyButton";
+import { DocsTable } from "../components/shared/DocsTable";
 import { ExampleFrame } from "../components/shared/ExampleFrame";
 import { FadeScaleDemo, fadeScaleDemoCode } from "../components/demos/FadeScaleDemo";
 
@@ -13,7 +14,7 @@ import { FadeScaleDemo, fadeScaleDemoCode } from "../components/demos/FadeScaleD
 Install the package and peer dependencies:
 
 <div class="not-prose my-4 flex flex-col gap-3 rounded-xl border border-border bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-  <code class="font-mono text-sm text-brand">pnpm add @kamod-ch/motion preact motion</code>
+  <code class="font-mono text-sm text-foreground">pnpm add @kamod-ch/motion preact motion</code>
   <CopyButton value="pnpm add @kamod-ch/motion preact motion" />
 </div>
 
@@ -50,16 +51,70 @@ render(
 
 ## Entry points
 
-| Import                      | Purpose                                   |
-| --------------------------- | ----------------------------------------- |
-| `@kamod-ch/motion`          | Mini engine re-exports (default)          |
-| `@kamod-ch/motion/motion`   | `Motion` component                        |
-| `@kamod-ch/motion/presence` | `Presence`, `PresenceList`, `usePresence` |
-| `@kamod-ch/motion/presets`  | Fade, scale, slide presets                |
-| `@kamod-ch/motion/hooks/*`  | `useAnimate`, `useReducedMotion`          |
-| `@kamod-ch/motion/value`    | Animated numbers                          |
-| `@kamod-ch/motion/svg`      | SVG path utilities                        |
-| `@kamod-ch/motion/hybrid`   | Full Motion engine (opt-in)               |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Import</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion</code>
+      </td>
+      <td>Mini engine re-exports (default)</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/motion</code>
+      </td>
+      <td>
+        <code>Motion</code> component
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/presence</code>
+      </td>
+      <td>
+        <code>Presence</code>, <code>PresenceList</code>, <code>usePresence</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/presets</code>
+      </td>
+      <td>Fade, scale, slide presets</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/hooks/*</code>
+      </td>
+      <td>
+        <code>useAnimate</code>, <code>useReducedMotion</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/value</code>
+      </td>
+      <td>Animated numbers</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/svg</code>
+      </td>
+      <td>SVG path utilities</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/hybrid</code>
+      </td>
+      <td>Full Motion engine (opt-in)</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 ## Next steps
 

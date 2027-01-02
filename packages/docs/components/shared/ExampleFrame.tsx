@@ -26,18 +26,22 @@ export function ExampleFrame({
   return (
     <section
       id={id}
-      class={`scroll-mt-[calc(var(--docs-header-height)+1rem)] overflow-visible rounded-xl border border-border bg-card ${className}`}
+      class={`my-6 scroll-mt-[calc(var(--docs-header-height)+1rem)] overflow-visible rounded-xl border border-border bg-card shadow-[0_1px_2px_color-mix(in_oklab,var(--foreground)_6%,transparent)] ${className}`}
     >
       {(title || description || badges.length > 0) && (
         <header class="space-y-2 border-b border-border px-4 py-4 sm:px-5">
-          {title ? <h3 class="text-base font-semibold text-foreground">{title}</h3> : null}
-          {description ? <p class="text-sm text-muted-foreground">{description}</p> : null}
+          {title ? (
+            <h3 class="m-0 text-base font-semibold tracking-tight text-foreground">{title}</h3>
+          ) : null}
+          {description ? (
+            <p class="m-0 max-w-none text-sm text-muted-foreground">{description}</p>
+          ) : null}
           {badges.length > 0 ? (
             <div class="flex flex-wrap gap-2">
               {badges.map((badge) => (
                 <span
                   key={badge}
-                  class="inline-flex rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                  class="inline-flex rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[0.7rem] font-medium text-muted-foreground"
                 >
                   {badge}
                 </span>
@@ -77,12 +81,12 @@ export function ExampleFrame({
         </div>
       </div>
       {tab === "preview" ? (
-        <div class="docs-demo-frame m-0 overflow-visible p-4 sm:p-5" role="tabpanel">
+        <div class="docs-demo-frame m-0 overflow-visible p-5 sm:p-6" role="tabpanel">
           {preview}
         </div>
       ) : (
         <div role="tabpanel">
-          <CodePreview code={code} class="rounded-none border-0" />
+          <CodePreview code={code} embedded class="rounded-none border-0" />
         </div>
       )}
     </section>

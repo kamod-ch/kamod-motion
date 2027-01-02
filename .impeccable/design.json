@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-02T00:10:00.000Z",
+  "title": "Design System: Kamod Motion",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Kamod Indigo",
+        "canonical": "#6366f1",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 277.1)",
+          "oklch(27.0% 0.133 277.1)",
+          "oklch(39.0% 0.204 277.1)",
+          "oklch(51.0% 0.204 277.1)",
+          "oklch(63.0% 0.204 277.1)",
+          "oklch(75.0% 0.204 277.1)",
+          "oklch(87.0% 0.133 277.1)",
+          "oklch(95.0% 0.071 277.1)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Kamod Indigo Hover",
+        "canonical": "#4f46e5",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 277.1)",
+          "oklch(27.0% 0.133 277.1)",
+          "oklch(39.0% 0.204 277.1)",
+          "oklch(51.0% 0.204 277.1)",
+          "oklch(63.0% 0.204 277.1)",
+          "oklch(75.0% 0.204 277.1)",
+          "oklch(87.0% 0.133 277.1)",
+          "oklch(95.0% 0.071 277.1)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Indigo Ink",
+        "canonical": "#0f1029",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 277.1)",
+          "oklch(27.0% 0.133 277.1)",
+          "oklch(39.0% 0.204 277.1)",
+          "oklch(51.0% 0.204 277.1)",
+          "oklch(63.0% 0.204 277.1)",
+          "oklch(75.0% 0.204 277.1)",
+          "oklch(87.0% 0.133 277.1)",
+          "oklch(95.0% 0.071 277.1)"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Kamod Indigo Dark",
+        "canonical": "#818cf8",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 276.9)",
+          "oklch(27.0% 0.103 276.9)",
+          "oklch(39.0% 0.158 276.9)",
+          "oklch(51.0% 0.158 276.9)",
+          "oklch(63.0% 0.158 276.9)",
+          "oklch(75.0% 0.158 276.9)",
+          "oklch(87.0% 0.103 276.9)",
+          "oklch(95.0% 0.055 276.9)"
+        ]
+      },
+      "primary-hover-dark": {
+        "role": "primary",
+        "displayName": "Kamod Indigo Hover Dark",
+        "canonical": "#a5b4fc",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 276.9)",
+          "oklch(27.0% 0.103 276.9)",
+          "oklch(39.0% 0.158 276.9)",
+          "oklch(51.0% 0.158 276.9)",
+          "oklch(63.0% 0.158 276.9)",
+          "oklch(75.0% 0.158 276.9)",
+          "oklch(87.0% 0.103 276.9)",
+          "oklch(95.0% 0.055 276.9)"
+        ]
+      },
+      "primary-foreground-dark": {
+        "role": "primary",
+        "displayName": "Indigo Ink Dark",
+        "canonical": "#eef2ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.055 276.9)",
+          "oklch(27.0% 0.103 276.9)",
+          "oklch(39.0% 0.158 276.9)",
+          "oklch(51.0% 0.158 276.9)",
+          "oklch(63.0% 0.158 276.9)",
+          "oklch(75.0% 0.158 276.9)",
+          "oklch(87.0% 0.103 276.9)",
+          "oklch(95.0% 0.055 276.9)"
+        ]
+      },
+      "brand-orange": {
+        "role": "secondary",
+        "displayName": "Kamod Orange",
+        "canonical": "#f8a721",
+        "tonalRamp": [
+          "oklch(15.0% 0.056 72.6)",
+          "oklch(27.0% 0.105 72.6)",
+          "oklch(39.0% 0.161 72.6)",
+          "oklch(51.0% 0.161 72.6)",
+          "oklch(63.0% 0.161 72.6)",
+          "oklch(75.0% 0.161 72.6)",
+          "oklch(87.0% 0.105 72.6)",
+          "oklch(95.0% 0.056 72.6)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(14.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Wash",
+        "canonical": "oklch(97% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(43.9% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(92.2% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "card-foreground": {
+        "role": "neutral",
+        "displayName": "Card Ink",
+        "canonical": "oklch(14.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "background-dark": {
+        "role": "neutral",
+        "displayName": "Paper Dark",
+        "canonical": "oklch(14.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "foreground-dark": {
+        "role": "neutral",
+        "displayName": "Ink Dark",
+        "canonical": "oklch(98.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Wash Dark",
+        "canonical": "oklch(26.9% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "muted-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink Dark",
+        "canonical": "oklch(70.8% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline Dark",
+        "canonical": "color-mix(in oklab, oklch(98.5% 0 none) 10%, transparent)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Card Dark",
+        "canonical": "oklch(20.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      },
+      "card-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Card Ink Dark",
+        "canonical": "oklch(98.5% 0 none)",
+        "tonalRamp": [
+          "oklch(15.0% 0 0)",
+          "oklch(27.0% 0 0)",
+          "oklch(39.0% 0 0)",
+          "oklch(51.0% 0 0)",
+          "oklch(63.0% 0 0)",
+          "oklch(75.0% 0 0)",
+          "oklch(87.0% 0 0)",
+          "oklch(95.0% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Docs page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Article section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subsections and demo titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose at a 70ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sidebar groups and outline heading."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, imports, and engine badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent)",
+        "purpose": "Quiet rest hint on example frames."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-instant",
+        "value": "0ms",
+        "purpose": "Reduced-motion and instant token."
+      },
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Short UI transitions."
+      },
+      {
+        "name": "duration-default",
+        "value": "250ms",
+        "purpose": "Default preset timing."
+      },
+      {
+        "name": "duration-slow",
+        "value": "400ms",
+        "purpose": "Slower enter and exit."
+      },
+      {
+        "name": "duration-deliberate",
+        "value": "600ms",
+        "purpose": "Longest published duration."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing."
+      },
+      {
+        "name": "ease-enter",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Enter easing."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Exit easing."
+      },
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Emphasized easing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Docs Button",
+      "kind": "button",
+      "refersTo": "button-docs",
+      "description": "Default docs control for copy, theme, GitHub, and demo actions.",
+      "html": "<button class=\"ds-btn-docs\" type=\"button\">Copy</button>",
+      "css": ".ds-btn-docs { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 0.5rem; border: 1px solid oklch(92.2% 0 none); background: #fff; padding: 0.4rem 0.9rem; font-size: 0.875rem; font-weight: 500; color: oklch(14.5% 0 none); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; } .ds-btn-docs:hover { background: oklch(97% 0 none); } .ds-btn-docs:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Playground Pill",
+      "kind": "button",
+      "refersTo": "button-docs-pressed",
+      "description": "Pressed playground demo switch with indigo wash.",
+      "html": "<button class=\"ds-btn-pill\" type=\"button\" aria-pressed=\"true\">Fade + scale</button>",
+      "css": ".ds-btn-pill { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; border-radius: 0.5rem; border: 1px solid color-mix(in oklab, #6366f1 55%, oklch(92.2% 0 none)); background: color-mix(in oklab, #6366f1 14%, transparent); padding: 0.4rem 0.9rem; font-size: 0.875rem; font-weight: 500; color: oklch(14.5% 0 none); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-btn-pill:hover { background: oklch(97% 0 none); } .ds-btn-pill:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Header search for docs pages.",
+      "html": "<input class=\"ds-input-search\" placeholder=\"Search docs...\" aria-label=\"Search documentation\" />",
+      "css": ".ds-input-search { height: 2.5rem; width: 16rem; border-radius: 0.5rem; border: 1px solid oklch(92.2% 0 none); background: #fff; padding: 0 0.75rem 0 2.25rem; font-size: 0.875rem; color: oklch(14.5% 0 none); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-input-search::placeholder { color: oklch(43.9% 0 none); } .ds-input-search:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Code Chip",
+      "kind": "chip",
+      "refersTo": "chip-code",
+      "description": "Inline import and API names in article prose.",
+      "html": "<code class=\"ds-chip-code\">@kamod-ch/motion</code>",
+      "css": ".ds-chip-code { border: 1px solid color-mix(in oklab, oklch(92.2% 0 none) 85%, transparent); border-radius: 0.32rem; background: color-mix(in oklab, oklch(97% 0 none) 78%, #fff); padding: 0.06em 0.36em; font-family: ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace; font-size: 0.84em; font-weight: 500; color: oklch(14.5% 0 none); }"
+    },
+    {
+      "name": "Sidebar Link",
+      "kind": "nav",
+      "refersTo": "nav-sidebar-active",
+      "description": "Current docs page in the grouped sidebar.",
+      "html": "<a class=\"ds-nav-sidebar\" href=\"#\" aria-current=\"page\">Introduction</a>",
+      "css": ".ds-nav-sidebar { display: flex; min-height: 2.75rem; align-items: center; border-radius: 0.75rem; padding: 0 0.75rem; font-size: 0.875rem; font-weight: 500; color: oklch(14.5% 0 none); background: color-mix(in oklab, #6366f1 10%, transparent); text-decoration: none; font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-nav-sidebar:hover { background: oklch(97% 0 none); } .ds-nav-sidebar:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Example Frame",
+      "kind": "card",
+      "refersTo": "card-example",
+      "description": "Docs demo card with title, tabs, and dotted stage.",
+      "html": "<section class=\"ds-card-example\"><header class=\"ds-card-example__header\"><h3>Quick preview</h3><p>Fade and scale using the mini engine.</p></header><div class=\"ds-card-example__tabs\"><button class=\"ds-card-example__tab is-active\" type=\"button\">Preview</button><button class=\"ds-card-example__tab\" type=\"button\">Code</button></div><div class=\"ds-card-example__stage\">Demo</div></section>",
+      "css": ".ds-card-example { overflow: visible; border-radius: 0.875rem; border: 1px solid oklch(92.2% 0 none); background: #fff; box-shadow: 0 1px 2px color-mix(in oklab, oklch(14.5% 0 none) 6%, transparent); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; color: oklch(14.5% 0 none); } .ds-card-example__header { border-bottom: 1px solid oklch(92.2% 0 none); padding: 1rem 1.25rem; } .ds-card-example__header h3 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.025em; } .ds-card-example__header p { margin: 0.5rem 0 0; font-size: 0.875rem; color: oklch(43.9% 0 none); } .ds-card-example__tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid oklch(92.2% 0 none); padding: 0 0.75rem; } .ds-card-example__tab { min-height: 2.5rem; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 0 0.75rem; font-size: 0.875rem; font-weight: 500; color: oklch(43.9% 0 none); } .ds-card-example__tab.is-active { border-bottom-color: #6366f1; color: oklch(14.5% 0 none); } .ds-card-example__tab:hover { color: oklch(14.5% 0 none); } .ds-card-example__tab:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; } .ds-card-example__stage { min-height: 13rem; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: radial-gradient(circle at 1px 1px, color-mix(in oklab, oklch(92.2% 0 none) 85%, transparent) 1px, transparent 0) 0 0 / 18px 18px, color-mix(in oklab, oklch(97% 0 none) 42%, #fff); }"
+    },
+    {
+      "name": "Install Bar",
+      "kind": "card",
+      "refersTo": "card-install",
+      "description": "Install command row with a copy control.",
+      "html": "<div class=\"ds-install\"><code>pnpm add @kamod-ch/motion preact motion</code><button class=\"ds-install__copy\" type=\"button\">Copy</button></div>",
+      "css": ".ds-install { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-radius: 0.875rem; border: 1px solid oklch(92.2% 0 none); background: color-mix(in oklab, oklch(97% 0 none) 40%, transparent); padding: 1rem; font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-install code { font-family: ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace; font-size: 0.875rem; color: oklch(14.5% 0 none); } .ds-install__copy { display: inline-flex; min-height: 2.75rem; align-items: center; border-radius: 0.5rem; border: 1px solid oklch(92.2% 0 none); background: #fff; padding: 0.4rem 0.9rem; font-size: 0.875rem; font-weight: 500; color: oklch(14.5% 0 none); } .ds-install__copy:hover { background: oklch(97% 0 none); } .ds-install__copy:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    },
+    {
+      "name": "Docs Table",
+      "kind": "custom",
+      "refersTo": "table-docs",
+      "description": "Measurement and API tables in the article.",
+      "html": "<div class=\"ds-table\"><table><thead><tr><th>Import</th><th>Purpose</th></tr></thead><tbody><tr><td><code>@kamod-ch/motion</code></td><td>Mini engine re-exports</td></tr></tbody></table></div>",
+      "css": ".ds-table { overflow-x: auto; border-radius: 0.875rem; border: 1px solid oklch(92.2% 0 none); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-table table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; } .ds-table thead { background: color-mix(in oklab, oklch(97% 0 none) 80%, transparent); } .ds-table th, .ds-table td { border-bottom: 1px solid oklch(92.2% 0 none); padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; } .ds-table th { font-weight: 600; color: oklch(14.5% 0 none); white-space: nowrap; } .ds-table td { color: color-mix(in oklab, oklch(14.5% 0 none) 86%, oklch(43.9% 0 none)); } .ds-table code { border-radius: 0.35rem; background: oklch(97% 0 none); padding: 0.12rem 0.38rem; font-size: 0.88em; }"
+    },
+    {
+      "name": "Code Preview",
+      "kind": "custom",
+      "refersTo": "card-example",
+      "description": "Standalone code card with language chip and copy.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code__bar\"><span class=\"ds-code__lang\">tsx</span><button class=\"ds-code__copy\" type=\"button\">Copy</button></div><pre><code>import { Motion } from \"@kamod-ch/motion/motion\";</code></pre></div>",
+      "css": ".ds-code { overflow: hidden; border-radius: 0.875rem; border: 1px solid oklch(92.2% 0 none); background: #fff; color: oklch(14.5% 0 none); font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; } .ds-code__bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid oklch(92.2% 0 none); padding: 0.5rem 0.75rem; } .ds-code__lang { border-radius: 0.375rem; background: oklch(97% 0 none); padding: 0.125rem 0.5rem; font-family: ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace; font-size: 0.7rem; color: oklch(43.9% 0 none); } .ds-code__copy { display: inline-flex; min-height: 2.75rem; align-items: center; border-radius: 0.5rem; border: 1px solid oklch(92.2% 0 none); background: #fff; padding: 0.4rem 0.9rem; font-size: 0.875rem; font-weight: 500; } .ds-code__copy:hover { background: oklch(97% 0 none); } .ds-code__copy:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; } .ds-code pre { margin: 0; overflow-x: auto; padding: 1rem; font-size: 0.8125rem; line-height: 1.625; } .ds-code code { font-family: ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace; }"
+    },
+    {
+      "name": "Heading Permalink",
+      "kind": "custom",
+      "refersTo": "nav-sidebar-active",
+      "description": "Quiet anchor beside article headings.",
+      "html": "<h2 class=\"ds-heading\">Installation <a class=\"ds-heading__link\" href=\"#installation\" aria-label=\"Link to Installation\">#</a></h2>",
+      "css": ".ds-heading { display: flex; align-items: baseline; gap: 0.45rem; margin: 0; font-family: \"IBM Plex Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.025em; color: oklch(14.5% 0 none); } .ds-heading__link { display: inline-flex; width: 1.35rem; height: 1.35rem; align-items: center; justify-content: center; border-radius: 0.35rem; color: oklch(43.9% 0 none); opacity: 0.42; text-decoration: none; } .ds-heading__link:hover, .ds-heading__link:focus-visible { color: #4f46e5; background: color-mix(in oklab, #6366f1 10%, transparent); opacity: 1; } .ds-heading__link:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Motion Lab Notebook",
+    "overview": "Kamod Motion keeps a working notebook for Preact animation. Each docs page is an entry: the import, the engine, the constraint, then a specimen on a dotted stage. The reader comes to install a package, compare mini and hybrid, or try a demo. The page answers in that order, with measured type, hairline rules, and one indigo mark for anything that can be followed or focused.\n\nIBM Plex Sans is the notebook hand. Kamod Indigo underlines links, rings focus, dots lists, and tints the current page. Kamod Orange stays on the word Motion beside the Kamod mark. Demo cards sit in the entry as bordered specimens. Tables hold measurements. Code stays in monospace blocks with a copy control.",
+    "keyCharacteristics": [
+      "Neutral paper and ink, with Kamod Indigo as the only interactive accent",
+      "70ch reading measure inside a 56rem article column",
+      "IBM Plex Sans for UI and prose; monospace for code, imports, and badges",
+      "Restrained controls: 8px radii, 1px borders, muted hover fills, 44px hit targets on header actions",
+      "Kamod Orange reserved for the logo suffix",
+      "Specimens live in 14px demo cards with a dotted stage"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Kamod Indigo is the interactive voice. Kamod Orange stays on the logo suffix.",
+        "section": "colors"
+      },
+      {
+        "name": "The Neutral Ground Rule",
+        "body": "Page, card, and muted surfaces stay chroma-free. Color enters through indigo actions and the orange mark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selection Rule",
+        "body": "Text selection uses a 32% indigo wash. The caret is Kamod Indigo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Running prose stays within 70ch. Tables, demos, install bars, and code may use the full content column.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Reserve Rule",
+        "body": "Monospace is for code, import paths, install commands, and engine badges.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Lift Rule",
+        "body": "Shadows appear on demo cards as a rest hint. Hover changes fill or border, and elevation stays put.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep article prose within 70ch and IBM Plex Sans.",
+      "Do use Kamod Indigo for links, focus, caret, current-page state, list markers, and pressed demo pills.",
+      "Do keep Kamod Orange on the logo suffix.",
+      "Do put live specimens in a 14px demo card with a hairline border and the dotted stage.",
+      "Do keep header actions on a 44px hit target.",
+      "Do honor reduced motion: durations collapse to 0ms and spatial animation yields."
+    ],
+    "donts": [
+      "Don't use Kamod Orange as a button, link, or body color.",
+      "Don't introduce a second interactive accent beside Kamod Indigo.",
+      "Don't set running prose in monospace or display sizes.",
+      "Don't lift cards with large drop shadows.",
+      "Don't document React or motion/react surfaces in this visual system.",
+      "Don't hide heading permalinks from keyboard focus; they stay in the tab order at rest opacity."
+    ]
+  }
+}

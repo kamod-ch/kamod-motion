@@ -8,11 +8,7 @@ export function FadeScaleDemo(): JSX.Element {
 
   return (
     <div class="flex flex-col items-center gap-4">
-      <button
-        type="button"
-        class="rounded-md border border-border bg-background px-4 py-2 text-sm font-medium hover:bg-muted"
-        onClick={() => setVisible((value) => !value)}
-      >
+      <button type="button" class="docs-btn" onClick={() => setVisible((value) => !value)}>
         {visible ? "Hide" : "Show"} panel
       </button>
       {visible ? (

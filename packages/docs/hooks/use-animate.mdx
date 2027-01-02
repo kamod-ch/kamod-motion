@@ -4,6 +4,7 @@ description: Imperative mini-engine animations bound to a ref.
 ---
 
 import { CodePreview } from "../components/shared/CodePreview";
+import { DocsTable } from "../components/shared/DocsTable";
 
 `useAnimate` returns `{ ref, animate }` for imperative WAAPI animations without declaring keyframes on a `Motion` component.
 
@@ -28,8 +29,25 @@ Pulse
 
 ## Options
 
-| Option       | Default  | Description                                         |
-| ------------ | -------- | --------------------------------------------------- |
-| `onConflict` | `"stop"` | Stop the active animation before starting a new one |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>onConflict</code>
+      </td>
+      <td>
+        <code>"stop"</code>
+      </td>
+      <td>Stop the active animation before starting a new one</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 The hook returns noop controls during SSR when no element is mounted.

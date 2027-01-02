@@ -1,5 +1,6 @@
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
+import { CheckIcon, CopyIcon } from "./Icons";
 
 type CopyButtonProps = {
   value: string;
@@ -17,7 +18,7 @@ export function CopyButton({
   return (
     <button
       type="button"
-      class={`inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted ${className}`}
+      class={`docs-btn min-h-9 px-3 ${className}`}
       aria-label={copied ? "Copied" : label}
       onClick={async () => {
         try {
@@ -29,7 +30,7 @@ export function CopyButton({
         }
       }}
     >
-      <span aria-hidden="true">{copied ? "✓" : "⧉"}</span>
+      {copied ? <CheckIcon class="size-3.5" /> : <CopyIcon class="size-3.5" />}
       <span>{copied ? "Copied" : label}</span>
     </button>
   );

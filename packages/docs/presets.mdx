@@ -4,6 +4,7 @@ description: Reusable fade, scale, and slide keyframe bundles.
 ---
 
 import { CodePreview } from "./components/shared/CodePreview";
+import { DocsTable } from "./components/shared/DocsTable";
 import { ExampleFrame } from "./components/shared/ExampleFrame";
 import { FadeScaleDemo, fadeScaleDemoCode } from "./components/demos/FadeScaleDemo";
 
@@ -35,13 +36,42 @@ import { slideUp } from "@kamod-ch/motion/presets";
 
 `packages/core/src/presets/tokens.source.json` is the versioned source for shared durations and curves. The build generates `tokens.css` and typed constants from that file. Presets use seconds; CSS uses milliseconds. The only conversion is `msToSeconds(durationMs) = durationMs / 1000`.
 
-| Token      | CSS   | Presets |
-| ---------- | ----- | ------- |
-| instant    | 0ms   | 0s      |
-| fast       | 150ms | 0.15s   |
-| default    | 250ms | 0.25s   |
-| slow       | 400ms | 0.4s    |
-| deliberate | 600ms | 0.6s    |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>CSS</th>
+      <th>Presets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>instant</td>
+      <td>0ms</td>
+      <td>0s</td>
+    </tr>
+    <tr>
+      <td>fast</td>
+      <td>150ms</td>
+      <td>0.15s</td>
+    </tr>
+    <tr>
+      <td>default</td>
+      <td>250ms</td>
+      <td>0.25s</td>
+    </tr>
+    <tr>
+      <td>slow</td>
+      <td>400ms</td>
+      <td>0.4s</td>
+    </tr>
+    <tr>
+      <td>deliberate</td>
+      <td>600ms</td>
+      <td>0.6s</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 Number animation keeps its own 300ms default. Chart animation keeps its own 350ms default. Those values are exported as `motionRoleDurationMs.number` and `motionRoleDurationMs.data` so a consumer can opt into them without changing the shared scale.
 

@@ -6,6 +6,7 @@ type CodePreviewProps = {
   language?: string;
   class?: string;
   title?: string;
+  embedded?: boolean;
 };
 
 export function CodePreview({
@@ -13,10 +14,11 @@ export function CodePreview({
   language = "tsx",
   class: className = "",
   title,
+  embedded = false,
 }: CodePreviewProps): JSX.Element {
   return (
     <div
-      class={`overflow-hidden rounded-xl border border-border bg-card text-card-foreground ${className}`}
+      class={`${embedded ? "" : "overflow-hidden rounded-xl border border-border"} bg-card text-card-foreground ${className}`}
     >
       <div class="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
         <div class="flex items-center gap-2">

@@ -3,6 +3,8 @@ title: Bundle sizes
 description: Measured entry-point bundle costs for the mini and hybrid engines.
 ---
 
+import { DocsTable } from "./components/shared/DocsTable";
+
 Sizes are measured from the built `dist/` output with **esbuild** (`--bundle --minify --format=esm --platform=browser`). Peers (`preact`, `preact/hooks`, `motion`, `motion/mini`) stay **external** so numbers reflect library code only. Results are **gzip**-compressed with Node’s `zlib.gzipSync`.
 
 ## Reproduce locally
@@ -18,13 +20,58 @@ The script lives at `packages/core/scripts/measure-sizes.mjs` and prints minifie
 
 ## Latest measurements
 
-| Entry                            | Minified |   Gzip | Budget    |
-| -------------------------------- | -------: | -----: | --------- |
-| `@kamod-ch/motion/mini`          |    102 B |   87 B | —         |
-| `@kamod-ch/motion/value`         |   3.0 KB | 1.5 KB | ≤ 3 KB ✓  |
-| `@kamod-ch/motion/svg`           |   2.8 KB | 1.2 KB | ≤ 4 KB ✓  |
-| `@kamod-ch/motion/hybrid`        |    341 B |  206 B | ≤ 20 KB ✓ |
-| `@kamod-ch/motion` (root barrel) |  10.1 KB | 3.9 KB | ≤ 8 KB ✓  |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Entry</th>
+      <th>Minified</th>
+      <th>Gzip</th>
+      <th>Budget</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/mini</code>
+      </td>
+      <td>102 B</td>
+      <td>87 B</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/value</code>
+      </td>
+      <td>3.0 KB</td>
+      <td>1.5 KB</td>
+      <td>≤ 3 KB ✓</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/svg</code>
+      </td>
+      <td>2.8 KB</td>
+      <td>1.2 KB</td>
+      <td>≤ 4 KB ✓</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion/hybrid</code>
+      </td>
+      <td>341 B</td>
+      <td>206 B</td>
+      <td>≤ 20 KB ✓</td>
+    </tr>
+    <tr>
+      <td>
+        <code>@kamod-ch/motion</code> (root barrel)
+      </td>
+      <td>10.1 KB</td>
+      <td>3.9 KB</td>
+      <td>≤ 8 KB ✓</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 The root barrel includes re-exports; bundlers with side-effect analysis may tree-shake unused subgraphs. The esbuild measurement warns when side-effect-free chunks are dropped — import focused entry points when you need predictable sizes.
 

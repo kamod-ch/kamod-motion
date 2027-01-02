@@ -3,6 +3,7 @@ title: useReducedMotion
 description: Respect prefers-reduced-motion in Preact components.
 ---
 
+import { DocsTable } from "../components/shared/DocsTable";
 import { ExampleFrame } from "../components/shared/ExampleFrame";
 import { ReducedMotionDemo, reducedMotionDemoCode } from "../components/demos/ReducedMotionDemo";
 
@@ -18,10 +19,33 @@ import { ReducedMotionDemo, reducedMotionDemoCode } from "../components/demos/Re
 
 ## Policies
 
-| Policy             | Behavior             |
-| ------------------ | -------------------- |
-| `"user"` (default) | Follow OS setting    |
-| `"always"`         | Force reduced motion |
-| `"never"`          | Always animate       |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Policy</th>
+      <th>Behavior</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>"user"</code> (default)
+      </td>
+      <td>Follow OS setting</td>
+    </tr>
+    <tr>
+      <td>
+        <code>"always"</code>
+      </td>
+      <td>Force reduced motion</td>
+    </tr>
+    <tr>
+      <td>
+        <code>"never"</code>
+      </td>
+      <td>Always animate</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 Spatial presets automatically fall back to opacity-only variants when reduced motion is active.

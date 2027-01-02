@@ -16,7 +16,7 @@ function ThemeToggleButton(): JSX.Element {
   return (
     <button
       type="button"
-      class="hit-target inline-flex items-center justify-center rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      class="docs-btn hit-target px-3"
       aria-label={`Theme: ${schemeLabel(scheme)}. Switch to ${schemeLabel(next)}.`}
       onClick={() => setScheme(next)}
     >

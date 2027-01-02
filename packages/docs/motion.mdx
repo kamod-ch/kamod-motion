@@ -3,6 +3,7 @@ title: Motion
 description: Declarative animation component for Preact DOM and SVG elements.
 ---
 
+import { DocsTable } from "./components/shared/DocsTable";
 import { ExampleFrame } from "./components/shared/ExampleFrame";
 import { FadeScaleDemo, fadeScaleDemoCode } from "./components/demos/FadeScaleDemo";
 import { StaggerListDemo, staggerListDemoCode } from "./components/demos/StaggerListDemo";
@@ -19,16 +20,98 @@ import { StaggerListDemo, staggerListDemoCode } from "./components/demos/Stagger
 
 ## Props
 
-| Prop            | Type                                                    | Description                                             |
-| --------------- | ------------------------------------------------------- | ------------------------------------------------------- |
-| `as`            | `"div" \| "button" \| "h1" \| "dialog" \| "input" \| …` | Host element from the supported set                     |
-| `preset`        | `Preset`                                                | `initial`, `animate`, `exit`, and `transition` together |
-| `initial`       | keyframes \| `false`                                    | Starting state. Overrides `preset`                      |
-| `animate`       | keyframes \| `false`                                    | Target state while present. Overrides `preset`          |
-| `exit`          | keyframes \| `false`                                    | Exit state (requires `Presence`). Overrides `preset`    |
-| `transition`    | Motion transition                                       | Duration, ease, delay. Overrides `preset`               |
-| `reduced`       | `Preset`                                                | Fallback while reduced motion is active. Not a DOM prop |
-| `reducedMotion` | `"user" \| "always" \| "never"`                         | Override reduced-motion policy                          |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Prop</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <code>as</code>
+      </td>
+      <td>
+        <code>"div" | "button" | "h1" | "dialog" | "input" | …</code>
+      </td>
+      <td>Host element from the supported set</td>
+    </tr>
+    <tr>
+      <td>
+        <code>preset</code>
+      </td>
+      <td>
+        <code>Preset</code>
+      </td>
+      <td>
+        <code>initial</code>, <code>animate</code>, <code>exit</code>, and <code>transition</code>{" "}
+        together
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>initial</code>
+      </td>
+      <td>
+        keyframes | <code>false</code>
+      </td>
+      <td>
+        Starting state. Overrides <code>preset</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>animate</code>
+      </td>
+      <td>
+        keyframes | <code>false</code>
+      </td>
+      <td>
+        Target state while present. Overrides <code>preset</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>exit</code>
+      </td>
+      <td>
+        keyframes | <code>false</code>
+      </td>
+      <td>
+        Exit state (requires <code>Presence</code>). Overrides <code>preset</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>transition</code>
+      </td>
+      <td>Motion transition</td>
+      <td>
+        Duration, ease, delay. Overrides <code>preset</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>reduced</code>
+      </td>
+      <td>
+        <code>Preset</code>
+      </td>
+      <td>Fallback while reduced motion is active. Not a DOM prop</td>
+    </tr>
+    <tr>
+      <td>
+        <code>reducedMotion</code>
+      </td>
+      <td>
+        <code>"user" | "always" | "never"</code>
+      </td>
+      <td>Override reduced-motion policy</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 `preset={slideUp}` applies that preset's `reduced` fallback (opacity only) when reduced motion is active. Spreading `{...slideUp}` does the same, because `reduced` stays on `Motion` and is not written to the DOM.
 

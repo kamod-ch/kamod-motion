@@ -3,14 +3,51 @@ title: Mini vs hybrid
 description: Choose the mini WAAPI engine by default; opt into hybrid MotionValue APIs when needed.
 ---
 
+import { DocsTable } from "./components/shared/DocsTable";
+
 ## Two engines, one package
 
 @kamod-ch/motion ships two animation runtimes from the same `motion` peer:
 
-| Engine     | Import                                                     | What the number measures                                                  | Use when                                                |
-| ---------- | ---------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
-| **Mini**   | `@kamod-ch/motion/motion`, `@kamod-ch/motion/presence`     | Wrapper root is ~3.9 KB gzip, plus the `motion/mini` peer (~3.1 KB gzip)  | DOM/SVG WAAPI overlays, presets, presence               |
-| **Hybrid** | `@kamod-ch/motion/hybrid`, `@kamod-ch/motion/hybrid/value` | `motion` peer is ~22.8 KB gzip when you import `motionValue` or `stagger` | `MotionValue`, springs, stagger factory, object targets |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Engine</th>
+      <th>Import</th>
+      <th>What the number measures</th>
+      <th>Use when</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Mini</strong>
+      </td>
+      <td>
+        <code>@kamod-ch/motion/motion</code>, <code>@kamod-ch/motion/presence</code>
+      </td>
+      <td>
+        Wrapper root is ~3.9 KB gzip, plus the <code>motion/mini</code> peer (~3.1 KB gzip)
+      </td>
+      <td>DOM/SVG WAAPI overlays, presets, presence</td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Hybrid</strong>
+      </td>
+      <td>
+        <code>@kamod-ch/motion/hybrid</code>, <code>@kamod-ch/motion/hybrid/value</code>
+      </td>
+      <td>
+        <code>motion</code> peer is ~22.8 KB gzip when you import <code>motionValue</code> or{" "}
+        <code>stagger</code>
+      </td>
+      <td>
+        <code>MotionValue</code>, springs, stagger factory, object targets
+      </td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 The root export map **never** imports the hybrid engine, so tree-shaking stays predictable.
 
@@ -55,12 +92,43 @@ Import hybrid subpaths **only** in modules that need them. Never import hybrid f
 
 ## Decision guide
 
-| Need                          | Engine                                        |
-| ----------------------------- | --------------------------------------------- |
-| Dialog / toast enter & exit   | Mini                                          |
-| Chart path reveal             | Mini (`@kamod-ch/motion/svg`)                 |
-| KPI counter tick              | Mini (`useAnimateNumber`)                     |
-| Scroll, in-view, hover, press | Hybrid (`scroll`, `inView`, `hover`, `press`) |
-| `MotionValue` pipelines       | Hybrid                                        |
+<DocsTable>
+  <thead>
+    <tr>
+      <th>Need</th>
+      <th>Engine</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dialog / toast enter & exit</td>
+      <td>Mini</td>
+    </tr>
+    <tr>
+      <td>Chart path reveal</td>
+      <td>
+        Mini (<code>@kamod-ch/motion/svg</code>)
+      </td>
+    </tr>
+    <tr>
+      <td>KPI counter tick</td>
+      <td>
+        Mini (<code>useAnimateNumber</code>)
+      </td>
+    </tr>
+    <tr>
+      <td>Scroll, in-view, hover, press</td>
+      <td>
+        Hybrid (<code>scroll</code>, <code>inView</code>, <code>hover</code>, <code>press</code>)
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <code>MotionValue</code> pipelines
+      </td>
+      <td>Hybrid</td>
+    </tr>
+  </tbody>
+</DocsTable>
 
 See [bundle sizes](/bundle-sizes) for measured entry-point costs.

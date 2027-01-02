@@ -14,10 +14,12 @@
   --primary-foreground: var(--brand-foreground);
   --primary-accent: var(--brand-hover);
   --ring: var(--brand);
+  --pp-bg: var(--background);
   --docs-header-height: 3.5rem;
-  --docs-sidebar-width: 16rem;
+  --docs-sidebar-width: 16.5rem;
   --docs-outline-width: 14rem;
   --docs-content-max: 56rem;
+  --docs-measure: 70ch;
 }
 
 .dark {
@@ -28,6 +30,7 @@
   --primary-foreground: var(--brand-foreground);
   --primary-accent: var(--brand-hover);
   --ring: var(--brand);
+  --pp-bg: var(--background);
 }
 
 @theme inline {
@@ -46,6 +49,7 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  caret-color: var(--brand);
 }
 
 html.dark {
@@ -58,6 +62,17 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "IBM Plex Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 32%, transparent);
+  color: var(--foreground);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent) transparent;
 }
 
 :focus-visible {
@@ -87,70 +102,319 @@ body {
   top: 1rem;
 }
 
+.docs-search {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0 0.75rem 0 2.25rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.docs-search::placeholder {
+  color: var(--muted-foreground);
+}
+
+.docs-btn {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.docs-btn:hover {
+  background: var(--muted);
+}
+
+.docs-btn[aria-pressed="true"] {
+  border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+  background: color-mix(in oklab, var(--brand) 14%, transparent);
+}
+
+@media (min-width: 64rem) {
+  .docs-btn.lg\:hidden {
+    display: none;
+  }
+}
+
 .docs-prose {
   max-width: var(--docs-content-max);
 }
 
-.docs-prose :is(h2, h3) {
+.docs-prose > :is(h2, h3),
+.docs-heading {
   scroll-margin-top: calc(var(--docs-header-height) + 1rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.docs-prose h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
-  font-size: 1.35rem;
-  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--foreground);
+  text-wrap: balance;
 }
 
-.docs-prose h3 {
-  margin-top: 1.75rem;
-  margin-bottom: 0.5rem;
-  font-size: 1.05rem;
-  color: var(--foreground);
+.docs-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
 }
 
-.docs-prose p,
-.docs-prose ul,
-.docs-prose ol {
-  margin: 0.85rem 0;
+.docs-heading-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
   color: var(--muted-foreground);
-  line-height: 1.65;
+  opacity: 0.42;
+  text-decoration: none;
+  translate: 0 0.08rem;
 }
 
-.docs-prose a {
+.docs-heading-link:hover,
+.docs-heading-link:focus-visible {
+  color: var(--brand-hover);
+  background: color-mix(in oklab, var(--brand) 10%, transparent);
+  opacity: 1;
+}
+
+.docs-prose > h2 {
+  margin-top: 2.85rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.4rem;
+  line-height: 1.28;
+}
+
+.docs-prose > h2:first-child {
+  margin-top: 0;
+}
+
+.docs-prose > h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.45rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.docs-prose > p,
+.docs-prose > ul,
+.docs-prose > ol {
+  margin: 0.95rem 0;
+  max-width: var(--docs-measure);
+  color: color-mix(in oklab, var(--foreground) 88%, var(--muted-foreground));
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.docs-prose > p:first-child {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.docs-prose > ul,
+.docs-prose > ol {
+  padding-left: 0;
+}
+
+.docs-prose > ul {
+  list-style: none;
+}
+
+.docs-prose > ol {
+  list-style: none;
+  counter-reset: docs-ol;
+}
+
+.docs-prose > :is(ul, ol) > li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.docs-prose > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0.2rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.docs-prose > ol > li {
+  counter-increment: docs-ol;
+}
+
+.docs-prose > ol > li::before {
+  content: counter(docs-ol);
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+  min-width: 1rem;
+  color: var(--brand-hover);
+  font-size: 0.82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.docs-prose > :is(ul, ol) li + li {
+  margin-top: 0.55rem;
+}
+
+.docs-prose > :is(p, ul, ol) strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.docs-prose > :is(ul, ol) > li > strong:first-child,
+.docs-prose > :is(ul, ol) > li > strong:first-child code {
+  color: var(--foreground);
+}
+
+.docs-prose > :is(p, ul, ol) a {
   color: var(--brand-hover);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-.docs-prose :not(pre) > code {
-  border-radius: 0.35rem;
-  background: var(--muted);
-  padding: 0.1rem 0.35rem;
-  font-size: 0.9em;
+.docs-prose > :is(p, ul, ol) a:hover {
+  color: var(--brand);
+}
+
+.docs-prose > ul:has(> li a) {
+  max-width: 36rem;
+}
+
+.docs-prose > ul:has(> li a) > li {
+  padding: 0.55rem 0.8rem 0.55rem 1.55rem;
+  border-radius: 0.65rem;
+}
+
+.docs-prose > ul:has(> li a) > li:hover {
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+
+.docs-prose > ul:has(> li a) > li::before {
+  top: 1.05em;
+  left: 0.7rem;
+}
+
+.docs-prose > :is(p, ul, ol) :not(pre) > code,
+.docs-prose > :is(p, ul, ol) code {
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: 0.32rem;
+  background: color-mix(in oklab, var(--muted) 78%, var(--background));
+  padding: 0.06em 0.36em;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  font-weight: 500;
+  color: var(--foreground);
+  word-break: break-word;
+}
+
+.docs-prose > :is(p, ul, ol) strong code {
+  border-color: color-mix(in oklab, var(--brand) 22%, var(--border));
+  background: color-mix(in oklab, var(--brand) 8%, var(--muted));
+}
+
+.docs-prose > pre {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: color-mix(in oklab, var(--muted) 82%, var(--background));
+  padding: 1.05rem 1.15rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.docs-prose > pre code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: inherit;
   color: var(--foreground);
 }
 
-.docs-prose pre {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius, 0.5rem);
-  background: var(--muted);
-  padding: 1rem;
-  font-size: 0.85rem;
+.docs-table table,
+.docs-prose > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
   line-height: 1.5;
+}
+
+.docs-table thead,
+.docs-prose > table thead {
+  background: color-mix(in oklab, var(--muted) 80%, transparent);
+}
+
+.docs-table th,
+.docs-table td,
+.docs-prose > table th,
+.docs-prose > table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.docs-table th,
+.docs-prose > table th {
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.docs-table td,
+.docs-prose > table td {
+  color: color-mix(in oklab, var(--foreground) 86%, var(--muted-foreground));
+}
+
+.docs-table code,
+.docs-prose > table code {
+  border-radius: 0.35rem;
+  background: var(--muted);
+  padding: 0.12rem 0.38rem;
+  font-size: 0.88em;
+  color: var(--foreground);
+}
+
+@media (max-width: 639px) {
+  .kamod-logo__suffix {
+    display: none;
+  }
 }
 
 .docs-demo-frame {
   position: relative;
   overflow: visible;
-  min-height: 12rem;
+  min-height: 13rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in oklab, var(--border) 85%, transparent) 1px,
+        transparent 0
+      )
+      0 0 / 18px 18px,
+    color-mix(in oklab, var(--muted) 42%, var(--background));
 }
 
 .hit-target {

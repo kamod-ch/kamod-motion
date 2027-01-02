@@ -22,11 +22,7 @@ export function ReducedMotionDemo(): JSX.Element {
           <button
             key={entry}
             type="button"
-            class={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-              policy === entry
-                ? "border-brand bg-brand/10 text-foreground"
-                : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
+            class="docs-btn rounded-full px-3.5"
             aria-pressed={policy === entry}
             onClick={() => setPolicy(entry)}
           >
