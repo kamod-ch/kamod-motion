@@ -24,10 +24,8 @@ function App() {
             border: "1px solid #c7d2fe",
             background: "#eef2ff",
           }}
-          initial={scale.initial}
-          animate={scale.animate}
+          preset={scale}
           exit={fade.exit}
-          transition={scale.transition}
         >
           Animated from <code>@kamod-ch/motion/motion</code>
         </Motion>

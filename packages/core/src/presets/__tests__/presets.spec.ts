@@ -74,8 +74,13 @@ describe("motionPresets", () => {
     });
     expect(fade.transition).toEqual({
       duration: motionDurationSeconds.default,
-      ease: motionEase.standard,
+      ease: motionEase.enter,
     });
+    expect(fade.exitTransition).toEqual({
+      duration: motionDurationSeconds.fast,
+      ease: motionEase.exit,
+    });
+    expect(scale.exitTransition).toEqual(fade.exitTransition);
   });
 });
 
@@ -124,6 +129,9 @@ describe("generated motion tokens", () => {
     expect(presetsSource).not.toContain("getComputedStyle");
     expect(tokensSource).not.toContain("getComputedStyle");
     expect(presetsSource).toContain("motionDurationSeconds.default");
+    expect(presetsSource).toContain("motionDurationSeconds.fast");
+    expect(presetsSource).toContain("motionEase.enter");
+    expect(presetsSource).toContain("motionEase.exit");
   });
 
   it("regenerates identical CSS and TypeScript artifacts", () => {

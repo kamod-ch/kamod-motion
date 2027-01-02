@@ -46,8 +46,8 @@ import { StaggerListDemo, staggerListDemoCode } from "./components/demos/Stagger
         <code>Preset</code>
       </td>
       <td>
-        <code>initial</code>, <code>animate</code>, <code>exit</code>, and <code>transition</code>{" "}
-        together
+        <code>initial</code>, <code>animate</code>, <code>exit</code>, <code>transition</code>, and{" "}
+        <code>exitTransition</code> together
       </td>
     </tr>
     <tr>
@@ -94,6 +94,15 @@ import { StaggerListDemo, staggerListDemoCode } from "./components/demos/Stagger
     </tr>
     <tr>
       <td>
+        <code>exitTransition</code>
+      </td>
+      <td>Motion transition</td>
+      <td>
+        Exit duration and ease. Overrides <code>preset.exitTransition</code>
+      </td>
+    </tr>
+    <tr>
+      <td>
         <code>reduced</code>
       </td>
       <td>
@@ -113,7 +122,7 @@ import { StaggerListDemo, staggerListDemoCode } from "./components/demos/Stagger
   </tbody>
 </DocsTable>
 
-`preset={slideUp}` applies that preset's `reduced` fallback (opacity only) when reduced motion is active. Spreading `{...slideUp}` does the same, because `reduced` stays on `Motion` and is not written to the DOM.
+`preset={slideUp}` applies that preset's `reduced` fallback (opacity only) when reduced motion is active. Spreading `{...slideUp}` does the same, because `reduced` and `exitTransition` stay on `Motion` and are not written to the DOM.
 
 Initial keyframes are inline styles for the server render and the first client frame. After the animation starts, those inline styles are removed so they do not pin the element to its enter state. `initial={false}` paints the `animate` keyframes immediately.
 

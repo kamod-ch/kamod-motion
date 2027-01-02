@@ -301,6 +301,7 @@ interface Preset {
   animate: KamodKeyframes;
   exit?: KamodKeyframes;
   transition?: KamodTransition;
+  exitTransition?: KamodTransition;
 }
 
 declare const fade: Preset;

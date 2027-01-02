@@ -1,4 +1,5 @@
 import { Motion } from "@kamod-ch/motion/motion";
+import { Presence } from "@kamod-ch/motion/presence";
 import { scale } from "@kamod-ch/motion/presets";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
@@ -11,29 +12,22 @@ export function FadeScaleDemo(): JSX.Element {
       <button type="button" class="docs-btn" onClick={() => setVisible((value) => !value)}>
         {visible ? "Hide" : "Show"} panel
       </button>
-      {visible ? (
+      <Presence show={visible}>
         <Motion
           class="flex h-32 w-48 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-sm font-medium text-foreground shadow-sm"
-          initial={scale.initial}
-          animate={scale.animate}
-          exit={scale.exit}
-          transition={scale.transition}
+          preset={scale}
         >
           Fade + scale
         </Motion>
-      ) : null}
+      </Presence>
     </div>
   );
 }
 
 export const fadeScaleDemoCode = `import { Motion } from "@kamod-ch/motion/motion";
+import { Presence } from "@kamod-ch/motion/presence";
 import { scale } from "@kamod-ch/motion/presets";
 
-<Motion
-  initial={scale.initial}
-  animate={scale.animate}
-  exit={scale.exit}
-  transition={scale.transition}
->
-  Fade + scale
-</Motion>`;
+<Presence show={visible}>
+  <Motion preset={scale}>Fade + scale</Motion>
+</Presence>`;

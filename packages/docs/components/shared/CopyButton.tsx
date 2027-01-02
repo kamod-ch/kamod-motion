@@ -30,7 +30,10 @@ export function CopyButton({
         }
       }}
     >
-      {copied ? <CheckIcon class="size-3.5" /> : <CopyIcon class="size-3.5" />}
+      <span class="docs-copy-icons" aria-hidden="true">
+        <CopyIcon class={`docs-copy-icon size-3.5 ${copied ? "" : "is-visible"}`} />
+        <CheckIcon class={`docs-copy-icon size-3.5 ${copied ? "is-visible" : ""}`} />
+      </span>
       <span>{copied ? "Copied" : label}</span>
     </button>
   );

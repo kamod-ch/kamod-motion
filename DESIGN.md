@@ -228,7 +228,7 @@ Controls stay restrained and clear: 8px radii, 1px borders, muted hover fills.
 - **Pressed:** 14% indigo fill and indigo-mixed border; playground demo switches use this state
 - **Focus:** 2px indigo ring with 2px offset
 - **Theme toggle:** same docs button, labeled System, Light, or Dark
-- **Copy:** docs button with a 14px icon; label swaps to Copied for 1.5s
+- **Copy:** docs button with a 14px icon; the icon crossfades to a check and the label swaps to Copied for 1.5s
 
 ### Chips
 

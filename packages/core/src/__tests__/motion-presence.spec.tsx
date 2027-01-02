@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Motion } from "../motion/Motion.js";
 import { Presence } from "../presence/Presence.js";
-import { fade, slideUp } from "../presets/index.js";
+import { fade, scale, slideUp } from "../presets/index.js";
 import { createNoopControls } from "../mini/noop-controls.js";
 import { withMatchMediaMock } from "../test/match-media-mock.js";
 
@@ -147,6 +147,40 @@ describe("Motion", () => {
     render(<Motion {...slideUp} />);
 
     expect(document.querySelector("[reduced]")).toBeNull();
+    expect(document.querySelector("[exittransition]")).toBeNull();
+  });
+
+  it("uses preset enter and exit transitions with Presence", async () => {
+    createControls({ immediate: true });
+
+    const { rerender } = render(
+      <Presence show initial={false}>
+        <Motion preset={scale}>Panel</Motion>
+      </Presence>,
+    );
+
+    await waitFor(() => {
+      expect(animateMock).toHaveBeenCalled();
+    });
+
+    expect(animateMock.mock.calls.at(-1)?.[2]).toMatchObject({
+      duration: scale.transition?.duration,
+      ease: scale.transition?.ease,
+    });
+
+    createControls();
+    rerender(
+      <Presence show={false} initial={false}>
+        <Motion preset={scale}>Panel</Motion>
+      </Presence>,
+    );
+
+    await waitFor(() => {
+      expect(animateMock.mock.calls.at(-1)?.[2]).toMatchObject({
+        duration: scale.exitTransition?.duration,
+        ease: scale.exitTransition?.ease,
+      });
+    });
   });
 
   it("drops initial inline styles after the client animation starts", () => {

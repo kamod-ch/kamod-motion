@@ -75,7 +75,7 @@ import { slideUp } from "@kamod-ch/motion/presets";
 
 Number animation keeps its own 300ms default. Chart animation keeps its own 350ms default. Those values are exported as `motionRoleDurationMs.number` and `motionRoleDurationMs.data` so a consumer can opt into them without changing the shared scale.
 
-Import `@kamod-ch/motion/presets/tokens.css` when your own CSS should share these durations and easings. Preset objects do not read the variables at runtime and never call `getComputedStyle`. They carry the generated 0.25s standard ease in JavaScript.
+Import `@kamod-ch/motion/presets/tokens.css` when your own CSS should share these durations and easings. Preset objects do not read the variables at runtime and never call `getComputedStyle`. Enter uses the generated 0.25s enter ease. Exit uses the 0.15s exit ease through `exitTransition`. `Motion` applies `exitTransition` while `Presence` is exiting.
 
 ## Runtime and build
 

@@ -31,10 +31,8 @@ export function PresenceDemo(): JSX.Element {
         <Presence show={open}>
           <Motion
             class="absolute inset-x-0 mx-auto flex w-full max-w-xs items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm shadow-md"
-            initial={scale.initial}
-            animate={scale.animate}
+            preset={scale}
             exit={fade.exit}
-            transition={scale.transition}
             role="status"
           >
             <span class="size-2 rounded-full bg-brand" aria-hidden="true" />
@@ -55,12 +53,7 @@ setOpen(false);
 requestAnimationFrame(() => setOpen(true));
 
 <Presence show={open}>
-  <Motion
-    initial={scale.initial}
-    animate={scale.animate}
-    exit={fade.exit}
-    transition={scale.transition}
-  >
+  <Motion preset={scale} exit={fade.exit}>
     Saved to your workspace
   </Motion>
 </Presence>`;

@@ -10,7 +10,7 @@ import { isMotionElement, type MotionElement } from "./supported-elements.js";
 import { keyframesToInlineStyle, mergeRefs, playbackKeyFor } from "./utils.js";
 
 type MotionOwnProps = {
-  /** Preset bundle. Explicit `initial` / `animate` / `exit` / `transition` override it. */
+  /** Preset bundle. Explicit `initial` / `animate` / `exit` / `transition` / `exitTransition` override it. */
   preset?: Preset;
   /**
    * Opacity-only (or other) fallback used while reduced motion is active.
@@ -22,6 +22,11 @@ type MotionOwnProps = {
   animate?: KamodKeyframes | false;
   exit?: KamodKeyframes | false;
   transition?: KamodTransition;
+  /**
+   * Exit timing. Spreading a preset such as `{...slideUp}` sets this from `preset.exitTransition`.
+   * Not forwarded to the DOM.
+   */
+  exitTransition?: KamodTransition;
   reducedMotion?: ReducedMotionPolicy;
   children?: ComponentChildren;
   ref?: Ref<HTMLElement | SVGElement | null>;
@@ -44,6 +49,7 @@ interface ResolvedMotion {
   animate: KamodKeyframes | false;
   exit: KamodKeyframes | false;
   transition?: KamodTransition;
+  exitTransition?: KamodTransition;
 }
 
 function resolveMotionTarget(
@@ -54,6 +60,7 @@ function resolveMotionTarget(
   animate: KamodKeyframes | false | undefined,
   exit: KamodKeyframes | false | undefined,
   transition: KamodTransition | undefined,
+  exitTransition: KamodTransition | undefined,
 ): ResolvedMotion {
   const fallback = prefersReduced ? (reduced ?? preset?.reduced) : undefined;
   if (fallback) {
@@ -62,15 +69,27 @@ function resolveMotionTarget(
       animate: fallback.animate,
       exit: fallback.exit ?? false,
       transition: fallback.transition,
+      exitTransition: fallback.exitTransition ?? fallback.transition,
     };
   }
+
+  const enterTransition = transition ?? preset?.transition;
+  const resolvedExitTransition =
+    exitTransition ??
+    (transition !== undefined ? transition : preset?.exitTransition) ??
+    enterTransition;
 
   return {
     initial: initial ?? preset?.initial ?? false,
     animate: animate ?? preset?.animate ?? false,
     exit: exit ?? preset?.exit ?? false,
-    transition: transition ?? preset?.transition,
+    transition: enterTransition,
+    exitTransition: resolvedExitTransition,
   };
+}
+
+function transitionForPhase(phase: string, motion: ResolvedMotion): KamodTransition | undefined {
+  return phase === "exiting" ? (motion.exitTransition ?? motion.transition) : motion.transition;
 }
 
 function paintKeyframes(
@@ -105,6 +124,7 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
     animate: animateProp,
     exit: exitProp,
     transition: transitionProp,
+    exitTransition: exitTransitionProp,
     reducedMotion,
     children,
     style,
@@ -129,6 +149,7 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
     animateProp,
     exitProp,
     transitionProp,
+    exitTransitionProp,
   );
 
   const presenceRef = useRef(presence);
@@ -142,6 +163,7 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
   const animateRef = useRef(animateProp);
   const exitRef = useRef(exitProp);
   const transitionRef = useRef(transitionProp);
+  const exitTransitionRef = useRef(exitTransitionProp);
   presenceRef.current = presence;
   phaseRef.current = phase;
   motionRef.current = motion;
@@ -153,13 +175,14 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
   animateRef.current = animateProp;
   exitRef.current = exitProp;
   transitionRef.current = transitionProp;
+  exitTransitionRef.current = exitTransitionProp;
 
   const playbackKey = playbackKeyFor({
     tag: hostTag,
     phase,
     animate: motion.animate,
     exit: motion.exit,
-    transition: motion.transition,
+    transition: transitionForPhase(phase, motion),
     prefersReduced,
   });
 
@@ -196,9 +219,14 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
         return;
       }
 
-      const controls = runMiniAnimation(element, keyframes, currentMotion.transition, {
-        reducedMotion: prefersReducedRef.current,
-      });
+      const controls = runMiniAnimation(
+        element,
+        keyframes,
+        transitionForPhase(currentPhase, currentMotion),
+        {
+          reducedMotion: prefersReducedRef.current,
+        },
+      );
       controlsRef.current = controls;
 
       void finishAnimation(controls).then(() => {
@@ -219,6 +247,7 @@ function MotionInner<T extends MotionElement = "div">(props: MotionProps<T>): JS
       animateRef.current,
       exitRef.current,
       transitionRef.current,
+      exitTransitionRef.current,
     );
     motionRef.current = currentMotion;
 

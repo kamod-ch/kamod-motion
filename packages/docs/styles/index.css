@@ -20,6 +20,7 @@
   --docs-outline-width: 14rem;
   --docs-content-max: 56rem;
   --docs-measure: 70ch;
+  --docs-hover-duration: 90ms;
 }
 
 .dark {
@@ -84,6 +85,18 @@ body {
   html {
     scroll-behavior: auto;
   }
+
+  :root {
+    --docs-hover-duration: 0ms;
+  }
+
+  .docs-btn,
+  .docs-heading-link,
+  .docs-copy-icon,
+  .docs-prose > ul:has(> li a) > li,
+  .transition-colors {
+    transition-duration: 0ms;
+  }
 }
 
 .docs-skip-link {
@@ -131,9 +144,32 @@ body {
   font-weight: 500;
   color: var(--foreground);
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+    background-color var(--docs-hover-duration) var(--kamod-motion-ease-standard),
+    border-color var(--docs-hover-duration) var(--kamod-motion-ease-standard),
+    color var(--docs-hover-duration) var(--kamod-motion-ease-standard);
+}
+
+.docs-copy-icons {
+  position: relative;
+  display: inline-flex;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.docs-copy-icon {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--kamod-motion-duration-fast) var(--kamod-motion-ease-standard);
+}
+
+.docs-copy-icon.is-visible {
+  opacity: 1;
+}
+
+.transition-colors {
+  transition-duration: var(--docs-hover-duration);
+  transition-timing-function: var(--kamod-motion-ease-standard);
 }
 
 .docs-btn:hover {
@@ -182,6 +218,10 @@ body {
   opacity: 0.42;
   text-decoration: none;
   translate: 0 0.08rem;
+  transition:
+    color var(--docs-hover-duration) var(--kamod-motion-ease-standard),
+    background-color var(--docs-hover-duration) var(--kamod-motion-ease-standard),
+    opacity var(--docs-hover-duration) var(--kamod-motion-ease-standard);
 }
 
 .docs-heading-link:hover,
@@ -303,6 +343,7 @@ body {
 .docs-prose > ul:has(> li a) > li {
   padding: 0.55rem 0.8rem 0.55rem 1.55rem;
   border-radius: 0.65rem;
+  transition: background-color var(--docs-hover-duration) var(--kamod-motion-ease-standard);
 }
 
 .docs-prose > ul:has(> li a) > li:hover {
