@@ -1,6 +1,6 @@
 {
   "name": "@kamod-ch/motion",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Preact-first animation primitives built on Vanilla Motion (mini engine by default).",
   "keywords": [
     "animation",
