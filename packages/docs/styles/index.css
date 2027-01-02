@@ -176,6 +176,17 @@ body {
   background: var(--muted);
 }
 
+.docs-btn:disabled {
+  cursor: not-allowed;
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.docs-btn:disabled:hover {
+  background: var(--muted);
+}
+
 .docs-btn[aria-pressed="true"] {
   border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
   background: color-mix(in oklab, var(--brand) 14%, transparent);

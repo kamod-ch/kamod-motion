@@ -5,6 +5,7 @@ description: Keep children mounted until exit animations finish.
 
 import { ExampleFrame } from "./components/shared/ExampleFrame";
 import { PresenceDemo, presenceDemoCode } from "./components/demos/PresenceDemo";
+import { PresenceListDemo, presenceListDemoCode } from "./components/demos/PresenceListDemo";
 
 `Presence` coordinates enter/exit phases for overlays, toasts, and conditional panels. Child `Motion` nodes register with the presence context so unmount waits for exit animations.
 
@@ -30,16 +31,12 @@ When `prefers-reduced-motion: reduce` is active, presence skips spatial motion a
 
 `PresenceList` keeps a row mounted after its key leaves the list, until that row's `exit` finishes. `mode="sync"` enters new rows while others exit. `mode="wait"` holds new rows until every current exit has finished. Each child needs a stable `key`.
 
-```tsx
-import { Motion } from "@kamod-ch/motion/motion";
-import { PresenceList } from "@kamod-ch/motion/presence";
-import { fade } from "@kamod-ch/motion/presets";
+<ExampleFrame
+  id="presence-list"
+  title="List enter and exit"
+  preview={<PresenceListDemo />}
+  code={presenceListDemoCode}
+  badges={["@kamod-ch/motion/presence"]}
+/>
 
-<PresenceList mode="sync">
-  {items.map((item) => (
-    <Motion key={item.id} preset={fade}>
-      {item.label}
-    </Motion>
-  ))}
-</PresenceList>;
-```
+Rows enter from the top with a 40ms stagger. Exits run in reverse order and stay inside the 500ms budget.

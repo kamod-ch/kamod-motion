@@ -1,6 +1,6 @@
 import { Motion } from "@kamod-ch/motion/motion";
 import { Presence } from "@kamod-ch/motion/presence";
-import { fade, scale } from "@kamod-ch/motion/presets";
+import { scale, slideUp } from "@kamod-ch/motion/presets";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 
@@ -32,7 +32,7 @@ export function PresenceDemo(): JSX.Element {
           <Motion
             class="absolute inset-x-0 mx-auto flex w-full max-w-xs items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-sm shadow-md"
             preset={scale}
-            exit={fade.exit}
+            exit={slideUp.exit}
             role="status"
           >
             <span class="size-2 rounded-full bg-brand" aria-hidden="true" />
@@ -46,14 +46,14 @@ export function PresenceDemo(): JSX.Element {
 
 export const presenceDemoCode = `import { Motion } from "@kamod-ch/motion/motion";
 import { Presence } from "@kamod-ch/motion/presence";
-import { fade, scale } from "@kamod-ch/motion/presets";
+import { scale, slideUp } from "@kamod-ch/motion/presets";
 
 // Interrupt exit by reopening before onExitComplete fires:
 setOpen(false);
 requestAnimationFrame(() => setOpen(true));
 
 <Presence show={open}>
-  <Motion preset={scale} exit={fade.exit}>
+  <Motion preset={scale} exit={slideUp.exit}>
     Saved to your workspace
   </Motion>
 </Presence>`;

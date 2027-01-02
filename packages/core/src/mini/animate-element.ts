@@ -1,5 +1,6 @@
 import { animate as animateMini } from "motion/mini";
 import { createNoopControls } from "./noop-controls.js";
+import { toMiniKeyframes } from "./to-mini-keyframes.js";
 import type { KamodAnimationControls, KamodKeyframes, KamodTransition } from "../types.js";
 import { isBrowser, isDevRuntime } from "../utils/env.js";
 
@@ -23,7 +24,7 @@ export function runMiniAnimation(
     : (transition ?? {});
 
   try {
-    const controls = animateMini(element, keyframes, resolvedTransition);
+    const controls = animateMini(element, toMiniKeyframes(keyframes), resolvedTransition);
     return controls ?? createNoopControls();
   } catch (error) {
     if (isDevRuntime()) {

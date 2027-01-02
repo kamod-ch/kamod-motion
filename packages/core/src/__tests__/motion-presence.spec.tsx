@@ -139,8 +139,22 @@ describe("Motion", () => {
 
     const [, keyframes, options] = animateMock.mock.calls.at(-1) ?? [];
     expect(keyframes).toEqual(slideUp.reduced?.animate);
+    expect(keyframes).not.toHaveProperty("transform");
     expect(options).toMatchObject({ skipAnimations: true, duration: 0 });
     expect(document.querySelector("[reduced]")).toBeNull();
+  });
+
+  it("maps spatial preset keyframes onto transform for the mini engine", async () => {
+    render(<Motion preset={slideUp} />);
+
+    await waitFor(() => {
+      expect(animateMock).toHaveBeenCalled();
+    });
+
+    expect(animateMock.mock.calls.at(-1)?.[1]).toEqual({
+      opacity: 1,
+      transform: "translateY(0px)",
+    });
   });
 
   it("does not forward a spread preset reduced fallback to the DOM", () => {

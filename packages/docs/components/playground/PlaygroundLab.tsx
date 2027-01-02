@@ -3,6 +3,7 @@ import { useState } from "preact/hooks";
 import { AnimatedNumberDemo, animatedNumberDemoCode } from "../demos/AnimatedNumberDemo";
 import { FadeScaleDemo, fadeScaleDemoCode } from "../demos/FadeScaleDemo";
 import { PresenceDemo, presenceDemoCode } from "../demos/PresenceDemo";
+import { PresenceListDemo, presenceListDemoCode } from "../demos/PresenceListDemo";
 import { ReducedMotionDemo, reducedMotionDemoCode } from "../demos/ReducedMotionDemo";
 import { StaggerListDemo, staggerListDemoCode } from "../demos/StaggerListDemo";
 import { SvgPathDemo, svgPathDemoCode } from "../demos/SvgPathDemo";
@@ -11,6 +12,12 @@ import { ExampleFrame } from "../shared/ExampleFrame";
 const DEMOS = [
   { id: "fade-scale", label: "Fade + scale", preview: <FadeScaleDemo />, code: fadeScaleDemoCode },
   { id: "presence", label: "Presence", preview: <PresenceDemo />, code: presenceDemoCode },
+  {
+    id: "presence-list",
+    label: "Presence list",
+    preview: <PresenceListDemo />,
+    code: presenceListDemoCode,
+  },
   { id: "stagger", label: "Stagger list", preview: <StaggerListDemo />, code: staggerListDemoCode },
   {
     id: "reduced-motion",

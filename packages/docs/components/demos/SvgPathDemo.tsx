@@ -1,3 +1,4 @@
+import { motionDurationSeconds, motionEase } from "@kamod-ch/motion/presets";
 import { useAnimateSvg } from "@kamod-ch/motion/svg";
 import type { JSX } from "preact";
 import { useEffect } from "preact/hooks";
@@ -8,7 +9,7 @@ export function SvgPathDemo(): JSX.Element {
   useEffect(() => {
     const controls = animate(
       { pathLength: [0, 1], opacity: [0.3, 1] },
-      { duration: 1.2, ease: [0.4, 0, 0.2, 1] },
+      { duration: motionDurationSeconds.deliberate, ease: motionEase.enter },
     );
     return () => controls.stop();
   }, [animate]);
@@ -34,14 +35,15 @@ export function SvgPathDemo(): JSX.Element {
   );
 }
 
-export const svgPathDemoCode = `import { useAnimateSvg } from "@kamod-ch/motion/svg";
+export const svgPathDemoCode = `import { motionDurationSeconds, motionEase } from "@kamod-ch/motion/presets";
+import { useAnimateSvg } from "@kamod-ch/motion/svg";
 
 const { ref, animate } = useAnimateSvg<SVGPathElement>();
 
 useEffect(() => {
   const controls = animate(
     { pathLength: [0, 1], opacity: [0.3, 1] },
-    { duration: 1.2 },
+    { duration: motionDurationSeconds.deliberate, ease: motionEase.enter },
   );
   return () => controls.stop();
 }, [animate]);
